@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday 🎂</title>
+
+<style>
+/* =========================================================
+   RESET
+========================================================= */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Inter", Arial, sans-serif;
+    background:
+        radial-gradient(
+            ellipse at 50% 70%,
+            #24102f 0%,
+            #0c0614 55%,
+            #020204 100%
+        );
+    color: white;
+}
+
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+.ambient-light {
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 55%,
+            rgba(255, 105, 180, 0.18),
+            transparent 35%
+        );
+
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    pointer-events: none;
+
+    z-index: 5;
+}
+
+.ambient-light.visible {
+    opacity: 1;
+}
+
+.vignette {
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 35%,
+            rgba(0, 0, 0, 0.85) 100%
+        );
+
+    pointer-events: none;
+    z-index: 100;
+}
+
+
+/* =========================================================
+   START OVERLAY
+========================================================= */
+
+.trigger-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(40, 15, 50, 0.95),
+            rgba(2, 2, 5, 0.98)
+        );
+
+    z-index: 200;
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+        visibility 0.8s;
+}
+
+.trigger-overlay.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.glass-card {
+    width: min(90%, 430px);
+
+    padding: 38px 28px;
+
+    text-align: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.10),
+            rgba(255, 255, 255, 0.03)
+        );
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(255, 80, 170, 0.12);
+
+    transform: scale(1);
+
+    animation: cardAppear 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes cardAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(0.85) translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+
+.cake-icon {
+    font-size: 70px;
+
+    filter:
+        drop-shadow(
+            0 5px 20px rgba(255, 105, 180, 0.4)
+        );
+
+    animation:
+        cakeBounce 2s ease-in-out infinite;
+}
+
+@keyframes cakeBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+.title {
+    margin-top: 15px;
+
+    font-size: clamp(30px, 8vw, 48px);
+
+    background:
+        linear-gradient(
+            to right,
+            #ff6bb5,
+            #ffd166,
+            #ff6bb5
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+
+    text-shadow:
+        0 0 20px rgba(255, 105, 180, 0.15);
+}
+
+.subtitle {
+    margin-top: 10px;
+
+    color: rgba(255, 255, 255, 0.65);
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   LOADING BAR
+========================================================= */
+
+.loading-bar-container {
+    margin-top: 30px;
+
+    width: 100%;
+    height: 5px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+.loading-bar {
+    width: 0%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            to right,
+            #ff4fa3,
+            #ffd166,
+            #ff4fa3
+        );
+
+    border-radius: 10px;
+
+    transition: width 0.1s linear;
+}
+
+.status-text {
+    margin-top: 12px;
+
+    min-height: 20px;
+
+    font-size: 13px;
+
+    color: rgba(255, 255, 255, 0.55);
+}
+
+
+/* =========================================================
+   START BUTTON
+========================================================= */
+
+.start-button {
+    margin-top: 25px;
+
+    width: 100%;
+
+    padding: 14px 25px;
+
+    border: none;
+    border-radius: 50px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4fa3,
+            #ff7b54
+        );
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 25px rgba(255, 79, 163, 0.25);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.start-button:disabled {
+
+    background: rgba(255, 255, 255, 0.08);
+
+    color: rgba(255, 255, 255, 0.3);
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+
+    transform: none !important;
+}
+
+.start-button:not(:disabled):hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 30px rgba(255, 79, 163, 0.5),
+        0 0 20px rgba(255, 209, 102, 0.2);
+}
+
+
+/* =========================================================
+   SCENE
+========================================================= */
+
+.scene {
+
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding-bottom: 8vh;
+
+    perspective: 1200px;
+
+    perspective-origin: 50% 40%;
+
+    z-index: 20;
+
+    transform: scale(0.95);
+}
+
+
+/* =========================================================
+   CAKE WRAPPER
+========================================================= */
+
+.cake-wrapper {
+
+    position: relative;
+
+    width: 360px;
+    height: 430px;
+
+    transform-style: preserve-3d;
+
+    transform:
+        rotateX(-8deg)
+        rotateY(0deg);
+
+    will-change: transform;
+
+    transition:
+        transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cake-wrapper.rotating {
+
+    animation:
+        cakeRotate 8s ease-in-out infinite;
+}
+
+@keyframes cakeRotate {
+
+    0% {
+        transform:
+            rotateX(-8deg)
+            rotateY(-8deg);
+    }
+
+    50% {
+        transform:
+            rotateX(-8deg)
+            rotateY(8deg);
+    }
+
+    100% {
+        transform:
+            rotateX(-8deg)
+            rotateY(-8deg);
+    }
+}
+
+
+/* =========================================================
+   CAKE SHADOW
+========================================================= */
+
+.cake-shadow {
+
+    position: absolute;
+
+    width: 310px;
+    height: 55px;
+
+    left: 50%;
+    bottom: 35px;
+
+    transform:
+        translateX(-50%)
+        rotateX(70deg);
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(0, 0, 0, 0.65),
+            transparent 70%
+        );
+
+    filter: blur(10px);
+
+    z-index: 0;
+}
+
+
+/* =========================================================
+   CAKE PLATE
+========================================================= */
+
+.plate {
+
+    position: absolute;
+
+    width: 320px;
+    height: 32px;
+
+    left: 50%;
+    bottom: 60px;
+
+    transform:
+        translateX(-50%)
+        rotateX(65deg);
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #eeeeee,
+            #aaa
+        );
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.4);
+
+    z-index: 1;
+}
+
+
+/* =========================================================
+   CAKE BASE
+========================================================= */
+
+.cake-base {
+
+    position: absolute;
+
+    width: 280px;
+    height: 145px;
+
+    left: 50%;
+    bottom: 80px;
+
+    transform:
+        translateX(-50%)
+        translateZ(15px);
+
+    border-radius:
+        15px 15px 20px 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #8b3e22 0%,
+            #c86b3c 18%,
+            #a64d2a 50%,
+            #d77b48 82%,
+            #81361e 100%
+        );
+
+    box-shadow:
+        inset 0 10px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -15px 0 rgba(60, 20, 10, 0.25),
+        0 20px 30px rgba(0, 0, 0, 0.35);
+
+    z-index: 3;
+
+    transform-origin: bottom center;
+
+    opacity: 0;
+
+    transition:
+        opacity 1s ease,
+        transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cake-wrapper.blooming .cake-base {
+
+    opacity: 1;
+
+    transform:
+        translateX(-50%)
+        translateZ(15px)
+        scaleY(1);
+}
+
+
+/* =========================================================
+   CAKE TOP
+========================================================= */
+
+.cake-top {
+
+    position: absolute;
+
+    width: 280px;
+    height: 70px;
+
+    left: 50%;
+    bottom: 195px;
+
+    transform:
+        translateX(-50%)
+        rotateX(65deg);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            #ffe8d5,
+            #f3b997 65%,
+            #c96c42 100%
+        );
+
+    box-shadow:
+        inset 0 -10px 15px rgba(100, 30, 10, 0.2);
+
+    z-index: 4;
+
+    opacity: 0;
+
+    transition:
+        opacity 1s ease 0.15s;
+}
+
+.cake-wrapper.blooming .cake-top {
+    opacity: 1;
+}
+
+
+/* =========================================================
+   FROSTING
+========================================================= */
+
+.frosting {
+
+    position: absolute;
+
+    width: 280px;
+    height: 55px;
+
+    left: 50%;
+    bottom: 178px;
+
+    transform:
+        translateX(-50%)
+        rotateX(65deg);
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #fff8f4,
+            #ffd7e8
+        );
+
+    z-index: 5;
+
+    opacity: 0;
+
+    transition:
+        opacity 1s ease 0.3s;
+}
+
+.cake-wrapper.blooming .frosting {
+    opacity: 1;
+}
+
+
+/* =========================================================
+   FROSTING DRIPS
+========================================================= */
+
+.drips {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 157px;
+
+    width: 270px;
+    height: 55px;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 6;
+}
+
+.drip {
+
+    position: absolute;
+
+    top: 0;
+
+    width: 35px;
+    height: 45px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #fff8f4,
+            #ffd7e8
+        );
+
+    border-radius:
+        0 0 20px 20px;
+
+    transform:
+        scaleY(0);
+
+    transform-origin: top;
+
+    transition:
+        transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cake-wrapper.blooming .drip {
+    transform: scaleY(1);
+}
+
+.drip:nth-child(1) {
+    left: 15px;
+    height: 35px;
+}
+
+.drip:nth-child(2) {
+    left: 65px;
+    height: 48px;
+}
+
+.drip:nth-child(3) {
+    left: 120px;
+    height: 30px;
+}
+
+.drip:nth-child(4) {
+    left: 175px;
+    height: 50px;
+}
+
+.drip:nth-child(5) {
+    left: 225px;
+    height: 36px;
+}
+
+
+/* =========================================================
+   DECORATIVE CREAM DOTS
+========================================================= */
+
+.decorations {
+
+    position: absolute;
+
+    width: 280px;
+    height: 145px;
+
+    left: 50%;
+    bottom: 80px;
+
+    transform:
+        translateX(-50%)
+        translateZ(30px);
+
+    z-index: 8;
+
+    pointer-events: none;
+}
+
+.dot {
+
+    position: absolute;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: #ffd166;
+
+    box-shadow:
+        0 0 8px rgba(255, 209, 102, 0.5);
+
+    opacity: 0;
+
+    transform: scale(0);
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+.cake-wrapper.blooming .dot {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.dot:nth-child(1) {
+    left: 35px;
+    top: 40px;
+}
+
+.dot:nth-child(2) {
+    left: 75px;
+    top: 80px;
+}
+
+.dot:nth-child(3) {
+    left: 125px;
+    top: 35px;
+}
+
+.dot:nth-child(4) {
+    left: 175px;
+    top: 75px;
+}
+
+.dot:nth-child(5) {
+    left: 225px;
+    top: 35px;
+}
+
+
+/* =========================================================
+   CANDLES
+========================================================= */
+
+.candles {
+
+    position: absolute;
+
+    width: 240px;
+    height: 150px;
+
+    left: 50%;
+    bottom: 175px;
+
+    transform:
+        translateX(-50%)
+        translateZ(45px);
+
+    z-index: 15;
+}
+
+.candle {
+
+    position: absolute;
+
+    width: 18px;
+    height: 75px;
+
+    bottom: 0;
+
+    border-radius: 7px 7px 4px 4px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            #ff5ca8 0px,
+            #ff5ca8 7px,
+            #fff 7px,
+            #fff 14px
+        );
+
+    box-shadow:
+        inset -4px 0 rgba(0, 0, 0, 0.12),
+        0 5px 10px rgba(0, 0, 0, 0.25);
+
+    transform:
+        translateY(100px);
+
+    opacity: 0;
+
+    transition:
+        transform 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+        opacity 0.5s ease;
+}
+
+.cake-wrapper.blooming .candle {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.candle:nth-child(1) {
+    left: 15px;
+    transition-delay: 0.3s;
+}
+
+.candle:nth-child(2) {
+    left: 65px;
+    height: 90px;
+    transition-delay: 0.45s;
+}
+
+.candle:nth-child(3) {
+    left: 112px;
+    height: 100px;
+    transition-delay: 0.6s;
+}
+
+.candle:nth-child(4) {
+    left: 160px;
+    height: 90px;
+    transition-delay: 0.75s;
+}
+
+.candle:nth-child(5) {
+    left: 208px;
+    transition-delay: 0.9s;
+}
+/* =========================================================
+   BIRTHDAY LETTER SECTION
+========================================================= */
+
+.letter-section {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    z-index: 80;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+.letter-section.visible {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+}
+
+
+/* =========================================================
+   ENVELOPE
+========================================================= */
+
+.letter-envelope {
+
+    position: relative;
+
+    width: min(360px, 85vw);
+
+    height: 240px;
+
+    perspective: 1000px;
+
+    transform:
+        translateY(50px)
+        scale(0.8);
+
+    transition:
+        transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.letter-section.visible .letter-envelope {
+
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+
+/* =========================================================
+   ENVELOPE BACK
+========================================================= */
+
+.envelope-back {
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #d63384,
+            #8b1e4f
+        );
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.5),
+        0 0 35px rgba(255, 80, 170, 0.2);
+
+    z-index: 1;
+}
+
+
+/* =========================================================
+   LETTER PAPER
+========================================================= */
+
+.letter-paper {
+
+    position: absolute;
+
+    left: 5%;
+
+    bottom: 5%;
+
+    width: 90%;
+
+    height: 90%;
+
+    padding: 25px;
+
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fffafc,
+            #ffeef6
+        );
+
+    color: #4a2435;
+
+    overflow-y: auto;
+
+    transform:
+        translateY(80px);
+
+    opacity: 0;
+
+    z-index: 2;
+
+    transition:
+        transform 1s cubic-bezier(0.25, 1, 0.5, 1),
+        opacity 0.8s ease;
+}
+
+
+/* =========================================================
+   LETTER CONTENT
+========================================================= */
+
+.letter-content {
+
+    text-align: center;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+}
+
+.letter-heart {
+
+    font-size: 35px;
+
+    margin-bottom: 5px;
+
+    animation:
+        heartBeat 1.4s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.letter-content h2 {
+
+    font-size: 25px;
+
+    margin-bottom: 18px;
+
+    color: #b42362;
+}
+
+.letter-content p {
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    margin-bottom: 12px;
+}
+
+.letter-greeting {
+
+    font-size: 16px !important;
+
+    font-weight: bold;
+}
+
+.letter-final {
+
+    margin-top: 18px;
+
+    color: #b42362;
+
+    font-weight: bold;
+}
+
+.signature {
+
+    margin-top: 20px;
+
+    font-style: italic;
+
+    color: #8b1e4f;
+}
+
+
+/* =========================================================
+   ENVELOPE FLAP
+========================================================= */
+
+.envelope-flap {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 55%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ef4f9b,
+            #a5225e
+        );
+
+    clip-path:
+        polygon(
+            0 0,
+            100% 0,
+            50% 100%
+        );
+
+    transform-origin: top center;
+
+    z-index: 5;
+
+    transition:
+        transform 1.2s cubic-bezier(
+            0.25,
+            1,
+            0.5,
+            1
+        );
+
+    backface-visibility: hidden;
+}
+
+
+/* =========================================================
+   OPENED LETTER
+========================================================= */
+
+.letter-envelope.open .envelope-flap {
+
+    transform:
+        rotateX(180deg);
+
+    z-index: 1;
+}
+
+.letter-envelope.open .letter-paper {
+
+    transform:
+        translateY(-35px);
+
+    opacity: 1;
+
+    z-index: 6;
+}
+
+
+/* =========================================================
+   OPEN BUTTON
+========================================================= */
+
+.open-letter {
+
+    margin-top: 35px;
+
+    padding: 14px 25px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4fa3,
+            #ff7b54
+        );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 25px rgba(
+            255,
+            79,
+            163,
+            0.35
+        );
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.open-letter:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 12px 35px rgba(
+            255,
+            79,
+            163,
+            0.55
+        );
+}
+
+.letter-envelope.open
+    ~ .open-letter {
+
+    opacity: 0.5;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .letter-envelope {
+
+        width: 88vw;
+
+        height: 300px;
+    }
+
+    .letter-paper {
+
+        padding: 20px;
+    }
+
+    .letter-content p {
+
+        font-size: 13px;
+
+        line-height: 1.6;
+    }
+
+}
+
+
+/* =========================================================
+   FLAMES
+========================================================= */
+
+.flame {
+
+    position: absolute;
+
+    width: 18px;
+    height: 28px;
+
+    left: 50%;
+    top: -28px;
+
+    transform:
+        translateX(-50%)
+        scale(0);
+
+    transform-origin: bottom center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 70%,
+            #fff 0%,
+            #ffd166 35%,
+            #ff8c42 65%,
+            #ff3d68 100%
+        );
+
+    border-radius:
+        50% 50% 45% 45% /
+        65% 65% 35% 35%;
+
+    filter:
+        drop-shadow(
+            0 0 10px rgba(255, 180, 50, 0.8)
+        );
+
+    transition:
+        transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cake-wrapper.blooming .flame {
+    transform:
+        translateX(-50%)
+        scale(1);
+
+    animation:
+        flameFlicker 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes flameFlicker {
+
+    from {
+        transform:
+            translateX(-50%)
+            scale(1)
+            rotate(-4deg);
+    }
+
+    to {
+        transform:
+            translateX(-50%)
+            scale(1.1)
+            rotate(4deg);
+    }
+}
+
+
+/* =========================================================
+   BIRTHDAY TEXT
+========================================================= */
+
+.end-text {
+
+    position: fixed;
+
+    left: 50%;
+    bottom: 8vh;
+
+    transform:
+        translateX(-50%)
+        translateY(30px)
+        scale(0.9);
+
+    width: 90%;
+
+    text-align: center;
+
+    z-index: 70;
+
+    opacity: 0;
+
+    transition:
+        opacity 1s ease,
+        transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+
+    pointer-events: none;
+}
+
+.end-text.visible {
+
+    opacity: 1;
+
+    transform:
+        translateX(-50%)
+        translateY(0)
+        scale(1);
+}
+
+.end-text h1 {
+
+    font-size: clamp(38px, 10vw, 72px);
+
+    font-weight: 800;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff5ca8,
+            #ffd166,
+            #7bdff2,
+            #ff5ca8
+        );
+
+    background-size: 300% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+
+    animation:
+        textGradient 4s linear infinite;
+
+    text-shadow:
+        0 0 25px rgba(255, 105, 180, 0.25);
+}
+
+@keyframes textGradient {
+
+    to {
+        background-position: 300% center;
+    }
+}
+
+.end-text p {
+
+    margin-top: 8px;
+
+    font-size: clamp(15px, 3vw, 20px);
+
+    color: rgba(255, 255, 255, 0.8);
+}
+
+
+/* =========================================================
+   CONFETTI
+========================================================= */
+
+.confetti-container {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 50;
+
+    overflow: hidden;
+}
+
+.confetti {
+
+    position: absolute;
+
+    top: -30px;
+
+    width: var(--cw);
+    height: var(--ch);
+
+    background: var(--cc);
+
+    opacity: 0;
+
+    animation:
+        confettiFall var(--cd) linear forwards;
+
+    animation-delay: var(--c-delay);
+
+    transform:
+        rotate(0deg);
+}
+
+@keyframes confettiFall {
+
+    0% {
+        opacity: 0;
+        transform:
+            translate3d(0, -20px, 0)
+            rotate(0deg);
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        transform:
+            translate3d(var(--sway), 50vh, 0)
+            rotate(360deg);
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translate3d(
+                calc(var(--sway) * -1),
+                110vh,
+                0
+            )
+            rotate(720deg);
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .cake-wrapper {
+        transform: scale(0.75) rotateX(-8deg);
+    }
+
+    .cake-wrapper.rotating {
+        animation:
+            mobileCakeRotate 8s ease-in-out infinite;
+    }
+
+    @keyframes mobileCakeRotate {
+
+        0% {
+            transform:
+                scale(0.75)
+                rotateX(-8deg)
+                rotateY(-8deg);
+        }
+
+        50% {
+            transform:
+                scale(0.75)
+                rotateX(-8deg)
+                rotateY(8deg);
+        }
+
+        100% {
+            transform:
+                scale(0.75)
+                rotateX(-8deg)
+                rotateY(-8deg);
+        }
+    }
+
+    .end-text {
+        bottom: 5vh;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<!-- =====================================================
+     BACKGROUND
+===================================================== -->
+
+<div class="ambient-light" id="ambientLight"></div>
+
+<div class="vignette"></div>
+
+
+<!-- =====================================================
+     START OVERLAY
+===================================================== -->
+
+<div class="trigger-overlay" id="triggerOverlay">
+
+    <div class="glass-card">
+
+        <div class="cake-icon">
+            🎂
+        </div>
+
+        <h1 class="title">
+            Birthday Magic
+        </h1>
+
+        <p class="subtitle">
+            A little surprise is waiting for you...
+        </p>
+
+        <div class="loading-bar-container">
+
+            <div
+                class="loading-bar"
+                id="loadingBar">
+            </div>
+
+        </div>
+
+        <div
+            class="status-text"
+            id="statusText">
+            Preparing your birthday surprise...
+        </div>
+
+        <button
+            class="start-button"
+            id="startButton"
+            disabled>
+
+            Start the Celebration 🎉
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     CAKE SCENE
+===================================================== -->
+
+<div class="scene">
+
+    <div
+        class="cake-wrapper"
+        id="cakeWrapper">
+
+
+        <!-- Shadow -->
+
+        <div class="cake-shadow"></div>
+
+
+        <!-- Plate -->
+
+        <div class="plate"></div>
+
+
+        <!-- Cake -->
+
+        <div class="cake-base"></div>
+
+        <div class="cake-top"></div>
+
+        <div class="frosting"></div>
+
+
+        <!-- Frosting drips -->
+
+        <div class="drips">
+
+            <div class="drip"></div>
+            <div class="drip"></div>
+            <div class="drip"></div>
+            <div class="drip"></div>
+            <div class="drip"></div>
+
+        </div>
+
+
+        <!-- Decorations -->
+
+        <div class="decorations">
+
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+
+        </div>
+
+
+        <!-- Candles -->
+
+        <div class="candles">
+
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     CONFETTI
+===================================================== -->
+
+<div
+    class="confetti-container"
+    id="confettiContainer">
+</div>
+
+
+<!-- =====================================================
+     END MESSAGE
+===================================================== -->
+
+<div
+    class="end-text"
+    id="endText">
+
+    <h1>
+        Happy Birthday! 🎂
+    </h1>
+
+    <p>
+        Wishing you a day filled with love, laughter & happiness ✨
+    </p>
+
+</div>
+<!-- =====================================================
+     BIRTHDAY LETTER
+===================================================== -->
+
+<div class="letter-section" id="letterSection">
+
+    <div class="letter-envelope" id="letterEnvelope">
+
+        <div class="envelope-back"></div>
+
+        <div class="letter-paper">
+
+            <div class="letter-content">
+
+                <div class="letter-heart">💖</div>
+
+                <h2>For Someone Special</h2>
+
+                <p class="letter-greeting">
+                    Dear Birthday Star,
+                </p>
+
+                <p>
+                    Today is all about celebrating
+                    <strong>YOU!</strong>
+                </p>
+
+                <p>
+                    May your special day be filled with
+                    laughter, beautiful memories,
+                    endless happiness, and all the
+                    little things that make you smile.
+                </p>
+
+                <p>
+                    May this new chapter of your life
+                    bring you closer to your dreams
+                    and fill your heart with peace,
+                    love, and joy.
+                </p>
+
+                <p class="letter-final">
+                    Keep smiling, keep shining,
+                    and never stop being amazing. ✨
+                </p>
+
+                <p class="signature">
+                    With lots of love ❤️
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="envelope-flap"></div>
+
+    </div>
+
+    <button
+        class="open-letter"
+        id="openLetter">
+        💌 Open Your Birthday Letter
+    </button>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   ELEMENTS
+========================================================= */
+
+const triggerOverlay =
+    document.getElementById("triggerOverlay");
+
+const startButton =
+    document.getElementById("startButton");
+
+const loadingBar =
+    document.getElementById("loadingBar");
+
+const statusText =
+    document.getElementById("statusText");
+
+const ambientLight =
+    document.getElementById("ambientLight");
+
+const cakeWrapper =
+    document.getElementById("cakeWrapper");
+
+const endText =
+    document.getElementById("endText");
+
+const confettiContainer =
+    document.getElementById("confettiContainer");
+
+
+/* =========================================================
+   LOADER SETTINGS
+========================================================= */
+
+const duration = 4000;
+
+const steps = [
+
+    {
+        threshold: 20,
+        text: "Preparing something delicious..."
+    },
+
+    {
+        threshold: 40,
+        text: "Adding a little sweetness..."
+    },
+
+    {
+        threshold: 60,
+        text: "Lighting the candles..."
+    },
+
+    {
+        threshold: 80,
+        text: "Getting the celebration ready..."
+    },
+
+    {
+        threshold: 100,
+        text: "Your birthday surprise is ready! 🎉"
+    }
+
+];
+
+
+let startTimestamp = null;
+
+
+/* =========================================================
+   LOADER
+========================================================= */
+
+function animateLoader(timestamp) {
+
+    if (!startTimestamp) {
+        startTimestamp = timestamp;
+    }
+
+    const progress =
+        Math.min(
+            (timestamp - startTimestamp) / duration,
+            1
+        );
+
+    const percent =
+        Math.floor(progress * 100);
+
+
+    loadingBar.style.width =
+        `${percent}%`;
+
+
+    const activeStep =
+        steps.find(
+            step => percent <= step.threshold
+        )
+        ||
+        steps[steps.length - 1];
+
+
+    statusText.textContent =
+        activeStep.text;
+
+
+    if (progress < 1) {
+
+        requestAnimationFrame(
+            animateLoader
+        );
+
+    } else {
+
+        startButton.removeAttribute(
+            "disabled"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   CONFETTI COLORS
+========================================================= */
+
+const CONFETTI_COLORS = [
+
+    "#ff5ca8",
+    "#ffd166",
+    "#7bdff2",
+    "#9b5de5",
+    "#ffffff",
+    "#ff7b54"
+
+];
+
+
+/* =========================================================
+   CREATE CONFETTI
+========================================================= */
+
+function createConfetti() {
+
+    for (let i = 0; i < 45; i++) {
+
+        setTimeout(() => {
+
+            spawnConfetti();
+
+        }, i * 80);
+
+    }
+
+}
+
+
+/* =========================================================
+   SPAWN ONE CONFETTI
+========================================================= */
+
+function spawnConfetti() {
+
+    const letterSection =
+    document.getElementById("letterSection");
+
+const letterEnvelope =
+    document.getElementById("letterEnvelope");
+
+const openLetter =
+    document.getElementById("openLetter");
+    const confetti =
+        document.createElement("div");
+
+
+    confetti.className =
+        "confetti";
+
+
+    const width =
+        5 + Math.random() * 7;
+
+    const height =
+        8 + Math.random() * 12;
+
+
+    const x =
+        Math.random() * 100;
+
+
+    const duration =
+        4 + Math.random() * 4;
+
+
+    const delay =
+        Math.random() * 0.5;
+
+
+    const sway =
+        (Math.random() > 0.5 ? 1 : -1)
+        *
+        (50 + Math.random() * 150);
+
+
+    const color =
+        CONFETTI_COLORS[
+            Math.floor(
+                Math.random()
+                *
+                CONFETTI_COLORS.length
+            )
+        ];
+
+
+    confetti.style.left =
+        `${x}vw`;
+
+
+    confetti.style.setProperty(
+        "--cw",
+        `${width}px`
+    );
+
+
+    confetti.style.setProperty(
+        "--ch",
+        `${height}px`
+    );
+
+
+    confetti.style.setProperty(
+        "--cc",
+        color
+    );
+
+
+    confetti.style.setProperty(
+        "--cd",
+        `${duration}s`
+    );
+
+
+    confetti.style.setProperty(
+        "--c-delay",
+        `${delay}s`
+    );
+
+
+    confetti.style.setProperty(
+        "--sway",
+        `${sway}px`
+    );
+
+
+    confettiContainer.appendChild(
+        confetti
+    );
+
+
+    setTimeout(() => {
+
+        if (confetti.parentNode) {
+
+            confetti.remove();
+
+        }
+
+    }, (duration + delay) * 1000 + 500);
+
+}
+
+
+/* =========================================================
+   BLOOM CAKE
+========================================================= */
+
+function bloomCake() {
+
+    ambientLight.classList.add(
+        "visible"
+    );
+
+    cakeWrapper.classList.add(
+        "blooming"
+    );
+
+}
+
+
+/* =========================================================
+   DELAY FUNCTION
+========================================================= */
+
+function delay(ms) {
+
+    return new Promise(resolve => {
+
+        setTimeout(
+            resolve,
+            ms
+        );
+
+    });
+
+}
+
+
+/* =========================================================
+   MAIN ANIMATION SEQUENCE
+========================================================= */
+
+async function startAnimationSequence() {
+
+    /*
+        Step 1:
+        Show cake
+    */
+
+    bloomCake();
+
+
+    /*
+        Step 2:
+        Wait for cake
+    */
+
+    await delay(1800);
+
+
+    /*
+        Step 3:
+        Start cake rotation
+    */
+
+    cakeWrapper.classList.add(
+        "rotating"
+    );
+
+
+    /*
+        Step 4:
+        Start confetti
+    */
+
+    await delay(700);
+
+    createConfetti();
+
+
+    /*
+        Step 5:
+        Show Happy Birthday message
+    */
+
+    await delay(1800);
+
+    endText.classList.add(
+        "visible"
+    );
+
+
+    /*
+        Step 6:
+        Show birthday letter
+    */
+
+    await delay(2500);
+
+    letterSection.classList.add(
+        "visible"
+    );
+
+}
+openLetter.addEventListener(
+    "click",
+    () => {
+
+        letterEnvelope.classList.add(
+            "open"
+        );
+
+    }
+);
+
+
+/* =========================================================
+   START BUTTON
+========================================================= */
+
+startButton.addEventListener(
+    "click",
+    () => {
+
+        /*
+            Fade out the starting card
+        */
+
+        triggerOverlay.classList.add(
+            "fade-out"
+        );
+
+
+        /*
+            Start cake animation
+            after overlay disappears
+        */
+
+        setTimeout(() => {
+
+            startAnimationSequence();
+
+        }, 800);
+
+    }
+);
+
+
+/* =========================================================
+   START LOADER
+========================================================= */
+
+setTimeout(() => {
+
+    requestAnimationFrame(
+        animateLoader
+    );
+
+}, 400);
+
+</script>
+
+</body>
+</html>
